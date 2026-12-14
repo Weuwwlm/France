@@ -330,6 +330,135 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,inp
   #bookingForm .field label { font-size: 12px; }
 }
 
+
+
+/* Final mobile form layout: native date/time controls must never compete for width. */
+#bookingForm,
+#bookingForm .form-grid,
+#bookingForm .field,
+#bookingForm .field label,
+#bookingForm .field input,
+#bookingForm .field select,
+#bookingForm .field textarea {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#bookingForm .form-grid {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(14px, 2.5vw, 22px) !important;
+  row-gap: 16px !important;
+  align-items: start !important;
+}
+#bookingForm .field {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#bookingForm .field.full {
+  grid-column: 1 / -1 !important;
+}
+#bookingForm .field input,
+#bookingForm .field select,
+#bookingForm .field textarea {
+  display: block !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+  max-width: 100% !important;
+  max-inline-size: 100% !important;
+}
+#bookingForm .field input[type="date"],
+#bookingForm .field input[type="time"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  color-scheme: light;
+  padding-inline: 10px !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  overflow: hidden;
+}
+#bookingForm .field input[type="date"]::-webkit-date-and-time-value,
+#bookingForm .field input[type="time"]::-webkit-date-and-time-value {
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+#bookingForm .field input[type="date"]::-webkit-calendar-picker-indicator,
+#bookingForm .field input[type="time"]::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  margin: 0 0 0 4px;
+  padding: 0;
+}
+
+/* Compact phones: one field per row gives date/time controls comfortable width. */
+@media (max-width: 430px) {
+  .booking-shell { width: 100% !important; max-width: 100% !important; }
+  .booking-body { padding: 18px 14px !important; }
+  #bookingForm .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+    row-gap: 14px !important;
+  }
+  #bookingForm .form-grid > .field,
+  #bookingForm .form-grid > .field.full {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+  #bookingForm .field label {
+    display: block !important;
+    margin-bottom: 6px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+  }
+  #bookingForm .field input,
+  #bookingForm .field select,
+  #bookingForm .field textarea,
+  #bookingForm .field input[type="date"],
+  #bookingForm .field input[type="time"] {
+    min-height: 46px !important;
+    height: auto !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+  }
+  #bookingForm .field textarea { min-height: 90px !important; }
+  #bookingForm .field-hint {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+}
+
+/* Wider phones and small tablets keep two equal columns with a safe gutter. */
+@media (min-width: 431px) and (max-width: 760px) {
+  .booking-body { padding: 18px 14px !important; }
+  #bookingForm .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 14px !important;
+    row-gap: 15px !important;
+  }
+  #bookingForm .field input,
+  #bookingForm .field select,
+  #bookingForm .field textarea {
+    min-height: 45px !important;
+    padding: 9px 10px !important;
+    font-size: 13px !important;
+  }
+  #bookingForm .field input[type="date"],
+  #bookingForm .field input[type="time"] {
+    padding-inline: 8px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* Avoid accidental intrinsic-width overflow in all embedded form descendants. */
+#bookingForm * { min-width: 0; }
+#bookingForm .field.full { grid-column: 1 / -1 !important; }
+
 </style>
 </head>
 <body>
