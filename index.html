@@ -138,7 +138,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,inp
 .footer-map span{font-size:11px}
 .footer-map .map-mark{color:var(--red);font-size:24px}
 .payment{display:flex;align-items:center;gap:8px;margin-top:14px;color:#999;font-size:11px}
-.payment-badge{display:inline-flex;align-items:center;justify-content:center;min-width:53px;height:28px;padding:0 7px;border:1px solid #ddd;border-radius:3px;color:#666;font-size:8px;font-weight:700;background:#fff}
+.payment-badge{display:inline-flex;align-items:center;justify-content:center;min-width:53px;height:28px;padding:0 7px;border:1px solid #ddd;border-radius:3px;color:#666;font-size:10px;font-weight:700;background:#fff}
 .footer-widget h4{margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid #eaeaea;color:#666;font:700 17px/1.2 var(--condensed)}
 .footer-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .footer-gallery img{width:100%;height:52px;object-fit:cover;border:2px solid #fff;border-radius:4px;box-shadow:0 0 5px rgba(0,0,0,.2)}
@@ -203,6 +203,133 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,inp
  .footer-grid{grid-template-columns:1fr}.footer-gallery img{height:70px}.footer-map{min-height:95px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Hachapurnaya booking form: responsive field sizing and safe mobile grid. */
+.booking-shell,
+.booking-shell-top,
+.booking-body,
+#bookingForm,
+#bookingForm .form-grid,
+#bookingForm .field,
+#bookingForm .field input,
+#bookingForm .field select,
+#bookingForm .field textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#bookingForm { width: 100%; }
+#bookingForm .form-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(12px, 2vw, 20px);
+  row-gap: 16px;
+  align-items: start;
+}
+#bookingForm .field {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+#bookingForm .field.full { grid-column: 1 / -1; }
+#bookingForm .field label {
+  max-width: 100%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#bookingForm .field input,
+#bookingForm .field select,
+#bookingForm .field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#bookingForm .field input[type="date"],
+#bookingForm .field input[type="time"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: 8px;
+  font-size: 13px;
+  -webkit-appearance: auto;
+  appearance: auto;
+  color-scheme: light;
+}
+#bookingForm .field input[type="date"]::-webkit-date-and-time-value,
+#bookingForm .field input[type="time"]::-webkit-date-and-time-value {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+#bookingForm .field input[type="date"]::-webkit-calendar-picker-indicator,
+#bookingForm .field input[type="time"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .booking-shell { width: 100%; max-width: 100%; }
+  .booking-body { padding: 18px 14px; }
+  #bookingForm .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 14px;
+  }
+  #bookingForm .field input,
+  #bookingForm .field select,
+  #bookingForm .field textarea {
+    min-height: 44px;
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+  #bookingForm .field input[type="date"],
+  #bookingForm .field input[type="time"] {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #bookingForm .field label { font-size: 11px; }
+}
+
+/* On very narrow phones, use one field per row instead of crushing native date/time controls. */
+@media (max-width: 380px) {
+  .booking-body { padding: 16px 12px; }
+  #bookingForm .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 13px;
+  }
+  #bookingForm .form-grid > .field,
+  #bookingForm .form-grid > .field.full {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  #bookingForm .field input,
+  #bookingForm .field select,
+  #bookingForm .field textarea,
+  #bookingForm .field input[type="date"],
+  #bookingForm .field input[type="time"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  #bookingForm .field label { font-size: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -442,7 +569,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,inp
         </div>
       </div>
     </div>
-    <div class="footer-copyright"><p>© 2026 «Хачапурная №1» · Самара</p><p>Телефон для бронирования: <a href="tel:+78462482728">+7 (846) 248-27-28</a></p></div>
+    <div class="footer-copyright"><p>© 2026 «Хачапурная №1» · Самара</p><p>Телефон для бронирования: <a href="tel:+78462482728">+7 (846) 248-27-28</a></p><p>Демонстрационная страница онлайн-заявки. <a href="https://hachapurnaya63.ru/">Официальный сайт</a></p></div>
   </div>
 </footer>
 
