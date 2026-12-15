@@ -341,6 +341,24 @@ body{font-family:'Roboto','Source Sans Pro',Arial,sans-serif}
 }
 </style>
 
+
+<style id="mobile-date-time-fix">
+/* Keep date and start-time controls clear and separate on narrow screens. */
+.date-time-field{min-width:0;max-width:100%;}
+.date-time-field .control{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;}
+@media (max-width: 767px){
+  .form-grid{column-gap:10px;row-gap:14px;}
+  .date-time-field{grid-column:1 / -1 !important;width:100%;}
+  .date-time-field label{display:block;max-width:100%;margin-bottom:6px;line-height:1.35;}
+  .date-time-field input[type="date"],
+  .date-time-field select{width:100%;max-width:100%;min-width:0;height:46px;padding-left:10px;padding-right:10px;font-size:13px;letter-spacing:normal;}
+  .date-time-field .helper{max-width:100%;overflow-wrap:anywhere;}
+}
+@media (max-width: 360px){
+  .date-time-field input[type="date"],
+  .date-time-field select{height:45px;font-size:12px;padding-left:8px;padding-right:8px;}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -389,8 +407,8 @@ body{font-family:'Roboto','Source Sans Pro',Arial,sans-serif}
     <div class="form-grid">
      <div class="field"><label for="guestName">Ваше имя <span class="required">*</span></label><input class="control" id="guestName" name="guestName" autocomplete="name" placeholder="Как к вам обращаться?" required maxlength="80"></div>
      <div class="field"><label for="guestPhone">Телефон <span class="required">*</span></label><input class="control" id="guestPhone" name="guestPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required pattern="[+0-9() \-]{10,20}" maxlength="20"></div>
-     <div class="field"><label for="visitDate">Желаемая дата <span class="required">*</span></label><input class="control" id="visitDate" name="visitDate" type="date" required></div>
-     <div class="field"><label for="visitTime">Время начала <span class="required">*</span></label><select class="control" id="visitTime" name="visitTime" required><option value="">Сначала выберите дату</option></select><p class="helper" id="visitTimeHint">По опубликованному графику: понедельник–пятница, 12:00–18:00. Время начала можно выбрать до 17:30.</p></div>
+     <div class="field date-time-field date-field"><label for="visitDate">Желаемая дата <span class="required">*</span></label><input class="control" id="visitDate" name="visitDate" type="date" required></div>
+     <div class="field date-time-field time-field"><label for="visitTime">Время начала <span class="required">*</span></label><select class="control" id="visitTime" name="visitTime" required><option value="">Сначала выберите дату</option></select><p class="helper" id="visitTimeHint">По опубликованному графику: понедельник–пятница, 12:00–18:00. Время начала можно выбрать до 17:30.</p></div>
      <div class="field"><label for="guestCount">Количество гостей <span class="required">*</span></label><input class="control" id="guestCount" name="guestCount" type="number" min="1" max="100" value="2" required><p class="helper">Вместимость ресторана — до 100 персон.</p></div>
      <div class="field conditional" id="eventTypeField"><label for="eventType">Повод мероприятия <span class="required">*</span></label><select class="control" id="eventType" name="eventType"><option value="">Выберите повод</option><option>Свадьба</option><option>День рождения</option><option>Юбилей</option><option>Корпоратив</option><option>Выпускной</option><option>Семейное торжество</option><option>Другое</option></select></div>
      <div class="field conditional full" id="eventScaleField"><label for="eventScale">Что важно учесть при подготовке?</label><select class="control" id="eventScale" name="eventScale"><option value="">Пока не определились</option><option>Нужна консультация по организации</option><option>Есть готовый план мероприятия</option><option>Хочу обсудить детали с администратором</option></select></div>
@@ -408,7 +426,7 @@ body{font-family:'Roboto','Source Sans Pro',Arial,sans-serif}
     </div>
     <div class="field full"><label for="wishes">Дополнительные пожелания</label><textarea class="control" id="wishes" name="wishes" placeholder="Например: детский стульчик, особенная дата, пожелания по размещению…" maxlength="1200"></textarea></div>
     <div class="form-error" id="formError" role="alert"></div>
-    <div class="form-bottom"><p class="form-note">После заполнения передайте заявку администратору. Дату и время подтвердим по телефону.</p><button class="primary-btn" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button></div>
+    <div class="form-bottom"><p class="form-note">После заполнения передайте заявку администратору. Дату и время подтвердим по телефону.</p><button class="primary-btn" type="submit">Подготовить заявку</button></div>
    </form>
    <section class="confirmation" id="confirmation" aria-live="polite" tabindex="-1">
     <h3>Заявка готова</h3>
