@@ -342,112 +342,158 @@ body{font-family:'Roboto','Source Sans Pro',Arial,sans-serif}
 </style>
 
 
-<style id="mobile-date-time-fix">
-/* Date and time share one balanced row on phones without allowing native controls to overflow. */
-#bookingForm,
-#bookingForm .form-grid,
-#bookingForm .field,
-#bookingForm .date-time-field {
-  min-width: 0;
-  max-width: 100%;
-}
-#bookingForm .date-time-field .control {
-  display: block;
+<style id="balanced-date-time-pair">
+/* A single shared grid guarantees equal date/time columns and identical control boxes. */
+#bookingForm .date-time-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 7px;
+  align-items: start;
   width: 100%;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
+#bookingForm .date-time-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#bookingForm .date-time-item label {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 29px;
+  min-height: 29px;
+  margin: 0 0 7px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: normal;
+  box-sizing: border-box;
+}
+#bookingForm .date-time-item .control {
+  display: block;
+  flex: 0 0 48px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid #e6e0e9;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: 12px/normal 'Roboto', 'Source Sans Pro', Arial, sans-serif;
+  color: #312b36;
+  background-color: #fff;
+}
+#bookingForm .date-time-item input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding-left: 8px;
+  padding-right: 5px;
+  letter-spacing: -0.25px;
+  overflow: hidden;
+}
+#bookingForm .date-time-item input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+  font-size: 11px;
+  line-height: normal;
+}
+#bookingForm .date-time-item input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 2px;
+  padding: 0;
+  flex: 0 0 14px;
+}
+#bookingForm .date-time-item select.control {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 25px 0 9px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23877991' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#bookingForm .date-time-pair .date-time-hint {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
 @media (max-width: 640px) {
   #bookingForm .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    column-gap: 10px;
-    row-gap: 14px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* Only date and time sit side by side; all other fields retain full width. */
-  #bookingForm .form-grid > .date-time-field {
-    grid-column: auto !important;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-  #bookingForm .form-grid > .field:not(.date-time-field) {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-  #bookingForm .date-time-field label {
-    display: block;
-    min-width: 0;
-    max-width: 100%;
-    margin-bottom: 6px;
-    line-height: 1.3;
-    font-size: 10px;
-    overflow-wrap: anywhere;
-  }
-  #bookingForm .date-time-field input[type="date"] {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    height: 46px;
-    box-sizing: border-box;
-    padding: 0 4px;
-    font-size: 11px;
-    letter-spacing: -0.2px;
-    overflow: hidden;
-  }
-  #bookingForm .date-time-field input[type="date"]::-webkit-datetime-edit {
-    padding: 0 1px;
-    font-size: 11px;
-  }
-  #bookingForm .date-time-field input[type="date"]::-webkit-calendar-picker-indicator {
-    width: 13px;
-    margin: 0;
+  #bookingForm .date-time-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 6px;
     padding: 0;
   }
-  #bookingForm .date-time-field select.control {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
+  #bookingForm .date-time-item label {
+    height: 30px;
+    min-height: 30px;
+    margin-bottom: 6px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  #bookingForm .date-time-item .control {
+    flex-basis: 46px;
     height: 46px;
-    box-sizing: border-box;
-    padding: 0 24px 0 7px;
-    background-position: right 7px center;
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: 46px;
+    font-size: 11px;
   }
-  #bookingForm .date-time-field .helper {
-    max-width: 100%;
-    margin-top: 5px;
-    font-size: 9px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-}
-@media (max-width: 360px) {
-  #bookingForm .form-grid {
-    column-gap: 8px;
-  }
-  #bookingForm .date-time-field input[type="date"] {
-    padding-left: 3px;
+  #bookingForm .date-time-item input[type="date"] {
+    padding-left: 6px;
     padding-right: 3px;
     font-size: 10px;
+    letter-spacing: -0.35px;
   }
-  #bookingForm .date-time-field input[type="date"]::-webkit-datetime-edit {
+  #bookingForm .date-time-item input[type="date"]::-webkit-datetime-edit {
     font-size: 10px;
   }
-  #bookingForm .date-time-field select.control {
-    padding-left: 5px;
-    padding-right: 20px;
+  #bookingForm .date-time-item input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+    margin-left: 1px;
+  }
+  #bookingForm .date-time-item select.control {
+    padding-left: 7px;
+    padding-right: 21px;
     font-size: 11px;
     background-position: right 5px center;
   }
+  #bookingForm .date-time-pair .date-time-hint {
+    font-size: 9px;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 360px) {
+  #bookingForm .date-time-pair { column-gap: 9px; }
+  #bookingForm .date-time-item label { font-size: 9.5px; }
+  #bookingForm .date-time-item .control { height: 44px; min-height: 44px; flex-basis: 44px; }
+  #bookingForm .date-time-item input[type="date"] { padding-left: 4px; padding-right: 2px; font-size: 9.5px; }
+  #bookingForm .date-time-item input[type="date"]::-webkit-datetime-edit { font-size: 9.5px; }
+  #bookingForm .date-time-item select.control { padding-left: 6px; padding-right: 19px; font-size: 10px; }
 }
 </style>
 </head>
@@ -498,8 +544,11 @@ body{font-family:'Roboto','Source Sans Pro',Arial,sans-serif}
     <div class="form-grid">
      <div class="field"><label for="guestName">Ваше имя <span class="required">*</span></label><input class="control" id="guestName" name="guestName" autocomplete="name" placeholder="Как к вам обращаться?" required maxlength="80"></div>
      <div class="field"><label for="guestPhone">Телефон <span class="required">*</span></label><input class="control" id="guestPhone" name="guestPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required pattern="[+0-9() \-]{10,20}" maxlength="20"></div>
-     <div class="field date-time-field date-field"><label for="visitDate">Желаемая дата <span class="required">*</span></label><input class="control" id="visitDate" name="visitDate" type="date" required></div>
-     <div class="field date-time-field time-field"><label for="visitTime">Время начала <span class="required">*</span></label><select class="control" id="visitTime" name="visitTime" required><option value="">Сначала выберите дату</option></select><p class="helper" id="visitTimeHint">Будни: 12:00–18:00. Начало — до 17:30.</p></div>
+     <div class="field full date-time-pair" aria-label="Дата и время бронирования">
+      <div class="date-time-item date-field"><label for="visitDate">Желаемая дата <span class="required">*</span></label><input class="control" id="visitDate" name="visitDate" type="date" required></div>
+      <div class="date-time-item time-field"><label for="visitTime">Время начала <span class="required">*</span></label><select class="control" id="visitTime" name="visitTime" required><option value="">Сначала выберите дату</option></select></div>
+      <p class="helper date-time-hint" id="visitTimeHint">Будни: 12:00–18:00. Начало — до 17:30.</p>
+     </div>
      <div class="field"><label for="guestCount">Количество гостей <span class="required">*</span></label><input class="control" id="guestCount" name="guestCount" type="number" min="1" max="100" value="2" required><p class="helper">Вместимость ресторана — до 100 персон.</p></div>
      <div class="field conditional" id="eventTypeField"><label for="eventType">Повод мероприятия <span class="required">*</span></label><select class="control" id="eventType" name="eventType"><option value="">Выберите повод</option><option>Свадьба</option><option>День рождения</option><option>Юбилей</option><option>Корпоратив</option><option>Выпускной</option><option>Семейное торжество</option><option>Другое</option></select></div>
      <div class="field conditional full" id="eventScaleField"><label for="eventScale">Что важно учесть при подготовке?</label><select class="control" id="eventScale" name="eventScale"><option value="">Пока не определились</option><option>Нужна консультация по организации</option><option>Есть готовый план мероприятия</option><option>Хочу обсудить детали с администратором</option></select></div>
